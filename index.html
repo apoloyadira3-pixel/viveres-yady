@@ -141,4 +141,21 @@ try{if(t==="gastos")renderGastosHistorial()}catch(e){}
 try{if(t==="prest")renderPrestamosFoto()}catch(e){}
 try{if(t==="resumen")renderTodo()}catch(e){}
 try{if(t==="inicio"){renderInicio();renderResumenSemana();}}catch(e){}
+<script>
+function ordenarPorFecha(id){
+var el = document . getElementById(id);
+if(!el) return;
+var arr = Array . from(el . children);
+function fechaDe(c){ var m = (c . innerText || "") . match(/\d{4}-\d{2}-\d{2}/); return m ? m[0] : "0000-00-00"; }
+arr . sort(function(a,b){ return fechaDe(b) . localeCompare(fechaDe(a)); });
+arr . forEach(function(c){ el . appendChild(c); });
+}
+var _oV2 = renderVentasHistorial;
+function renderVentasHistorial(){ _oV2(); ordenarPorFecha("listaVentasHistorial"); }
+var _oC2 = renderComprasHistorial;
+function renderComprasHistorial(){ _oC2(); ordenarPorFecha("listaComprasHistorial"); }
+var _oF2 = renderFacturas;
+function renderFacturas(){ _oF2(); ordenarPorFecha("listaFacturas"); }
+var _oFi2 = renderFiados;
+function renderFiados(){ _oFi2(); ordenarPorFecha("listaFiados"); }
 </script></body></html>
