@@ -123,4 +123,22 @@ function renderTodo(){var vEf2=0,vTr2=0,vMix2=0,vFi2=0,vContFi2=0,vCons2=0,abFiE
 function refrescar(){renderInvTotal();buscarInvent();renderInicio();renderResumenSemana();renderVentasHistorial();renderComprasHistorial();renderFiados();renderFacturas();renderGastosHistorial();renderPrestamosFoto();renderTodo();guardarLocal()}
 firebase.auth().onAuthStateChanged(function(){db.ref("inventario").on("value",function(s){inv=s.val()||{};refrescar()});db.ref("ventas").on("value",function(s){ventas=s.val()||{};refrescar()});db.ref("compras").on("value",function(s){compras=s.val()||{};refrescar()});db.ref("gastos").on("value",function(s){gastos=s.val()||{};refrescar()});db.ref("prestamos").on("value",function(s){prestamos=s.val()||{};refrescar()});db.ref("abonos").on("value",function(s){abonos=s.val()||{};refrescar()})});
 document.getElementById("fechaInicio").value=hoyStr;document.getElementById("fechaVentaInput").value=hoyStr;document.getElementById("fechaCompra").value=hoyStr;document.getElementById("fechaGasto").value=hoyStr;document.getElementById("fechaPrestamo").value=hoyStr;document.getElementById("fechaResumen").value=hoyStr;actualizarEstadoNet();refrescar();
+</script><script>
+function ver(t){
+document.querySelectorAll('[id^="sec-"]').forEach(function(e){e.style.display="none";e.classList.add("hidden")});
+document.querySelectorAll('.tab').forEach(function(b){b.classList.remove("active")});
+var sec=document.getElementById("sec-"+t);
+if(sec){sec.classList.remove("hidden");sec.style.display="block";}
+var tb=document.getElementById("tab-"+t);
+if(tb){tb.classList.add("active");}
+window.scrollTo(0,0);
+try{if(t==="invent")buscarInvent()}catch(e){}
+try{if(t==="ventas")renderCar()}catch(e){}
+try{if(t==="compras")renderCompraTemp()}catch(e){}
+try{if(t==="fiados")renderFiados()}catch(e){}
+try{if(t==="facturas")renderFacturas()}catch(e){}
+try{if(t==="gastos")renderGastosHistorial()}catch(e){}
+try{if(t==="prest")renderPrestamosFoto()}catch(e){}
+try{if(t==="resumen")renderTodo()}catch(e){}
+try{if(t==="inicio"){renderInicio();renderResumenSemana();}}catch(e){}
 </script></body></html>
